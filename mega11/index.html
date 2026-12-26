@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Coloque seu nome, marque 11 números e envie. Até 3 apostas."><meta property="og:title" content="Escolha seus números da Mega da Virada"><meta property="og:description" content="Coloque seu nome, marque 11 números e envie. Até 3 apostas."><title>Escolha seus números da Mega da Virada</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Coloque seu nome, marque 11 números e envie."><meta property="og:title" content="Escolha seus números da Mega da Virada"><meta property="og:description" content="Coloque seu nome, marque 11 números e envie."><title>Escolha seus números da Mega da Virada</title>
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +24,7 @@ button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #1c1
 .e{color:#b3122f;font-weight:700;margin:0 0 12px}.n{font-size:15px;color:#5b5872}.e:empty{display:none}
 .r{font-size:24px;font-weight:800;background:#fff04a;border-radius:8px;padding:10px 14px;margin:6px 0 16px}
 [hidden]{display:none!important}
-#regra{font-size:15px;line-height:1.35}#nome{min-height:44px;padding:6px 12px;margin-bottom:10px}label.l{margin:0 0 2px}#apostas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:8px;margin-bottom:12px}.ap{margin:0;padding:8px}.t{flex-wrap:nowrap;align-items:center;gap:8px;margin-bottom:6px}.t span{flex:1;font-size:15px;white-space:nowrap}.t h2{white-space:nowrap}.t .b{margin:0;gap:6px;flex-wrap:nowrap}.t .s{min-height:34px;padding:2px 9px;font-size:14px;border-width:1.5px}.g{gap:3px;padding:5px}.g button{min-height:31px;font-size:15px}</style></head><body>
+#regra{font-size:15px;line-height:1.35}#nome{min-height:44px;padding:6px 12px;margin-bottom:10px}label.l{margin:0 0 2px}#apostas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:8px;margin-bottom:12px}.ap{margin:0;padding:8px}.t{flex-wrap:nowrap;align-items:center;gap:8px;margin-bottom:6px}.t span{flex:1;font-size:15px;white-space:nowrap}.t h2{white-space:nowrap}.t .b{margin:0;gap:6px;flex-wrap:nowrap}.t .s{min-height:34px;padding:2px 9px;font-size:14px;border-width:1.5px}.g{gap:3px;padding:5px}.g button{min-height:31px;font-size:15px}.ap{max-width:460px}.g button{min-height:40px}</style></head><body>
 <header><div class="f"><h1 id="titulo">Escolha seus números</h1><p id="regra"></p></div></header>
 <main class="f">
   <p id="fechado" hidden>Este formulário está fechado. Fale com quem enviou o link.</p>
@@ -47,13 +47,13 @@ button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #1c1
   function novo(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
   function lista(i){return Object.keys(sel[i]).map(Number).sort(function(a,b){return a-b})}
     var faixa=C.min===C.max?C.min+' números':'de '+C.min+' a '+C.max+' números';
-  $('titulo').textContent=C.titulo;$('regra').textContent='Marque '+faixa+' por aposta. Faça uma, duas ou três: deixe em branco as que não quiser.';
+  $('titulo').textContent=C.titulo;$('regra').textContent='Marque '+faixa+'. O jogo do grupo vai usar os 11 números mais escolhidos por todos.';
   $('form').hidden=!C.aberto;$('fechado').hidden=C.aberto;
-  var cx=[0,1,2].map(function(i){
+  var cx=[0].map(function(i){
     var a=document.createElement('section');a.className='ap';
-    a.innerHTML='<div class="t"><h2>Aposta '+(i+1)+'</h2><span role="status"></span><div class="b"><button class="s" type="button">Completar</button><button class="s" type="button">Limpar</button></div></div><div class="g" role="group" aria-label="Números da aposta '+(i+1)+'"></div>';
+    a.innerHTML='<div class="t"><h2>Números</h2><span role="status"></span><div class="b"><button class="s" type="button">Completar</button><button class="s" type="button">Limpar</button></div></div><div class="g" role="group" aria-label="Seus números"></div>';
     var g=a.querySelector('.g');
-    for(var n=1;n<=60;n++)(function(n){var b=document.createElement('button');b.type='button';b.textContent=d2(n);b.onclick=function(){if(sel[i][n])delete sel[i][n];else{if(lista(i).length>=C.max){erro('A aposta '+(i+1)+' já tem '+C.max+' números. Desmarque um para trocar.');return}sel[i][n]=1}erro('');pinta(i)};g.appendChild(b)})(n);
+    for(var n=1;n<=60;n++)(function(n){var b=document.createElement('button');b.type='button';b.textContent=d2(n);b.onclick=function(){if(sel[i][n])delete sel[i][n];else{if(lista(i).length>=C.max){erro('Você já marcou '+C.max+' números. Desmarque um para trocar.');return}sel[i][n]=1}erro('');pinta(i)};g.appendChild(b)})(n);
     var bs=a.querySelectorAll('.b button');
     bs[0].onclick=function(){while(lista(i).length<C.min)sel[i][1+Math.floor(Math.random()*60)]=1;erro('');pinta(i)};
     bs[1].onclick=function(){sel[i]={};erro('');pinta(i)};
@@ -61,13 +61,13 @@ button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #1c1
   });
   function pinta(i){var l=lista(i);cx[i].querySelector('span').textContent=l.length+' de '+(l.length<C.min?C.min:C.max);[].forEach.call(cx[i].querySelectorAll('.g button'),function(b,k){b.setAttribute('aria-pressed',!!sel[i][k+1])})}
   function erro(t){$('erro').textContent=t}
-  sel.forEach(function(_,i){pinta(i)});
+  cx.forEach(function(_,i){pinta(i)});
   $('form').onsubmit=function(ev){
     ev.preventDefault();if(mandando)return;erro('');
     var nome=$('nome').value.replace(/\s+/g,' ').trim(),ap=[];
     if(nome.length<2){erro('Escreva seu nome.');$('nome').focus();return}
-    for(var i=0;i<3;i++){var l=lista(i);if(!l.length)continue;if(l.length<C.min){erro('Na aposta '+(i+1)+(l.length===C.min-1?' falta 1 número.':' faltam '+(C.min-l.length)+' números.'));cx[i].scrollIntoView({block:'center'});return}ap.push(l)}
-    if(!ap.length){erro('Marque os números de pelo menos uma aposta.');return}
+    for(var i=0;i<1;i++){var l=lista(i);if(!l.length)continue;if(l.length<C.min){erro(l.length===C.min-1?'Falta 1 número.':'Faltam '+(C.min-l.length)+' números.');cx[i].scrollIntoView({block:'center'});return}ap.push(l)}
+    if(!ap.length){erro('Marque seus 11 números.');return}
     for(var x=0;x<ap.length;x++)for(var y=x+1;y<ap.length;y++)if(ap[x].join()===ap[y].join()){erro('Há duas apostas iguais. Mude algum número.');return}
     mandando=true;$('enviar').disabled=true;$('enviar').textContent='Enviando…';
     function volta(t){mandando=false;$('enviar').disabled=false;$('enviar').textContent='Enviar minha escolha';if(t)erro(t)}
@@ -77,10 +77,10 @@ button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #1c1
     D.append('fvv','1');D.append('pageHistory',[0,1,2,3].slice(0,ap.length+1).join(','));
     fetch('https://docs.google.com/forms/d/e/1FAIpQLSfcqAuUuAj9NkHzZj5M465PXqeEYxAz1m4IKZPN1JyccT9WKg/formResponse',{method:'POST',mode:'no-cors',body:D}).then(function(){
       volta();$('form').hidden=true;$('quem').textContent=nome+', guarde uma captura desta tela.';
-      $('resumo').textContent='';ap.forEach(function(l,i){var h=document.createElement('strong'),p=document.createElement('p');h.textContent='Aposta '+(i+1);p.className='r';p.textContent=l.map(d2).join(' - ');$('resumo').appendChild(h);$('resumo').appendChild(p)});
+      $('resumo').textContent='';ap.forEach(function(l,i){var h=document.createElement('strong'),p=document.createElement('p');h.textContent='Seus números';p.className='r';p.textContent=l.map(d2).join(' - ');$('resumo').appendChild(h);$('resumo').appendChild(p)});
       $('ok').hidden=false;$('ok').focus();window.scrollTo(0,0);
     }).catch(function(){volta('Não deu para enviar. Confira a internet e toque em Enviar de novo. Sua escolha continua marcada.')});
   };
-  $('outra').onclick=function(){id=novo();sel=[{},{},{}];sel.forEach(function(_,i){pinta(i)});$('nome').value='';$('ok').hidden=true;$('form').hidden=false;$('nome').focus()};
+  $('outra').onclick=function(){id=novo();sel=[{},{},{}];cx.forEach(function(_,i){pinta(i)});$('nome').value='';$('ok').hidden=true;$('form').hidden=false;$('nome').focus()};
 })();
 </script></body></html>
